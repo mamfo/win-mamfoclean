@@ -13,7 +13,7 @@
     <ApplicationManifest>app.manifest</ApplicationManifest>
 
     <!-- Versão da aplicação. Em CI é substituída pela tag (ex.: v1.2.0). -->
-    <Version>1.0.1</Version>
+    <Version>1.0.2</Version>
     <AssemblyTitle>mamfo Clean</AssemblyTitle>
     <Product>mamfo Clean</Product>
     <Company>mamfo.net Software</Company>

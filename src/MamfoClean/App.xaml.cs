@@ -1,5 +1,6 @@
 using System.Diagnostics;
 using System.Globalization;
+using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Threading;
 using MamfoClean.Services;
@@ -8,7 +9,10 @@ namespace MamfoClean;
 
 public partial class App : Application
 {
+    private const string SingleInstanceMutex = "Local\\mamfoClean.SingleInstance";
+
     private ResourceDictionary? _strings;
+    private Mutex? _instanceMutex;
 
     public static string Language { get; private set; } = "pt";
 
@@ -19,6 +23,15 @@ public partial class App : Application
     {
         base.OnStartup(e);
 
+        // Instancia única: se já houver uma cópia aberta, traz-a para a frente e sai.
+        _instanceMutex = new Mutex(true, SingleInstanceMutex, out var isFirstInstance);
+        if (!isFirstInstance)
+        {
+            FocusExistingInstance();
+            Shutdown();
+            return;
+        }
+
         var settings = SettingsService.Load();
         Language = settings.Language == "en" ? "en" : "pt";
         CultureInfo.DefaultThreadCurrentCulture = CultureInfo.InvariantCulture;
@@ -27,6 +40,33 @@ public partial class App : Application
 
         DispatcherUnhandledException += OnDispatcherUnhandledException;
     }
+
+    /// <summary>Trás a janela já aberta para a frente (segunda instância).</summary>
+    private static void FocusExistingInstance()
+    {
+        try
+        {
+            var self = Environment.ProcessId;
+            var other = Process.GetProcessesByName("MamfoClean")
+                .FirstOrDefault(p => p.Id != self && p.MainWindowHandle != IntPtr.Zero);
+            if (other is null) return;
+
+            var hwnd = other.MainWindowHandle;
+            ShowWindow(hwnd, SW_RESTORE);
+            BringWindowToTop(hwnd);
+            SetForegroundWindow(hwnd);
+        }
+        catch
+        {
+            // nada a fazer: a segunda cópia simplesmente não abre
+        }
+    }
+
+    private const int SW_RESTORE = 9;
+
+    [DllImport("user32.dll")] private static extern bool SetForegroundWindow(IntPtr hWnd);
+    [DllImport("user32.dll")] private static extern bool BringWindowToTop(IntPtr hWnd);
+    [DllImport("user32.dll")] private static extern bool ShowWindow(IntPtr hWnd, int nCmdShow);
 
     /// <summary>Troca o dicionário de textos. Os recursos DynamicResource atualizam sozinhos.</summary>
     public static void SetLanguage(string lang)

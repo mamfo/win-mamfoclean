@@ -19,10 +19,10 @@ public class Mouse {
 "@
 
 $proc = Get-Process -Name MamfoClean | Select-Object -First 1
-$root = [System.Windows.Automation.AutomationElement]::RootElement
-$cond = New-Object System.Windows.Automation.PropertyCondition(
-    [System.Windows.Automation.AutomationElement]::ProcessIdProperty, $proc.Id)
-$win = $root.FindFirst([System.Windows.Automation.TreeScope]::Children, $cond)
+if (-not $proc -or $proc.MainWindowHandle -eq [IntPtr]::Zero) { throw "janela principal nao encontrada" }
+
+# Usa diretamente o handle da janela principal (mais fiel do que procurar por PID)
+$win = [System.Windows.Automation.AutomationElement]::FromHandle($proc.MainWindowHandle)
 if (-not $win) { throw "Janela nao encontrada" }
 Write-Output ("janela: '{0}'" -f $win.Current.Name)
 
