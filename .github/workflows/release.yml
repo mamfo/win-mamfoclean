@@ -1,0 +1,87 @@
+name: Release
+
+# Publica uma versão: correr com tag v1.2.3 ou manualmente (workflow_dispatch).
+# O instalador é anexado ao release público, que é de onde a aplicação
+# procura atualizações automaticamente.
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Versão a publicar (ex.: 1.1.0)"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Instalar .NET SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Determinar versão
+        id: ver
+        shell: bash
+        run: |
+          if [ "${GITHUB_REF_TYPE}" = "tag" ]; then
+            V="${GITHUB_REF_NAME#v}"
+          else
+            V="${{ github.event.inputs.version }}"
+          fi
+          if [ -z "$V" ]; then echo "::error::Versão em falta"; exit 1; fi
+          echo "version=$V" >> "$GITHUB_OUTPUT"
+          echo "A publicar a versão $V"
+
+      - name: Publicar aplicação (ficheiro único)
+        shell: pwsh
+        run: |
+          dotnet publish src/MamfoClean/MamfoClean.csproj `
+            -c Release -r win-x64 --self-contained false `
+            -p:PublishSingleFile=true `
+            -p:Version=${{ steps.ver.outputs.version }} `
+            -o publish --nologo
+          if ($LASTEXITCODE -ne 0) { throw "dotnet publish falhou" }
+
+      - name: Compilar instalador
+        shell: pwsh
+        run: |
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) { throw "Inno Setup nao encontrado em $iscc" }
+          & $iscc "/DMyAppVersion=${{ steps.ver.outputs.version }}" installer/setup.iss
+          if ($LASTEXITCODE -ne 0) { throw "ISCC falhou ($LASTEXITCODE)" }
+
+      - name: Gerar checksums SHA-256
+        shell: pwsh
+        run: |
+          Get-ChildItem installer/Output/*.exe | ForEach-Object {
+            $hash = (Get-FileHash $_.FullName -Algorithm SHA256).Hash
+            "$hash *$($_.Name)" | Set-Content -Path "$($_.FullName).sha256" -Encoding ascii
+            Write-Host "$($_.Name) -> $hash"
+          }
+
+      - name: Publicar release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ steps.ver.outputs.version }}
+          name: mamfo Clean ${{ steps.ver.outputs.version }}
+          body: |
+            ## mamfo Clean ${{ steps.ver.outputs.version }}
+
+            Instale com `MamfoClean-Setup-${{ steps.ver.outputs.version }}.exe`.
+
+            A aplicação verifica automaticamente os releases deste repositório
+            ao abrir e propõe a atualização.
+          files: |
+            installer/Output/*.exe
+            installer/Output/*.sha256
+          fail_on_unmatched_files: true

@@ -1,0 +1,39 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+
+    <AssemblyName>MamfoClean</AssemblyName>
+    <RootNamespace>MamfoClean</RootNamespace>
+    <ApplicationIcon>Assets\mamfo.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+
+    <!-- Versão da aplicação. Em CI é substituída pela tag (ex.: v1.2.0). -->
+    <Version>1.0.0</Version>
+    <AssemblyTitle>mamfo Clean</AssemblyTitle>
+    <Product>mamfo Clean</Product>
+    <Company>mamfo.net Software</Company>
+    <Copyright>© mamfo.net Software</Copyright>
+    <Description>Limpeza de temporários dos browsers e do Windows</Description>
+    <NeutralLanguage>pt</NeutralLanguage>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Fontes da marca (Sora + Inter) embutidas na aplicação -->
+    <Resource Include="Assets\Fonts\*.ttf" />
+    <Resource Include="Assets\mamfo.ico" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Namespaces usados em todo o projeto -->
+    <Using Include="System.IO" />
+    <Using Include="System.Net.Http" />
+    <Using Include="System.Collections.ObjectModel" />
+  </ItemGroup>
+
+</Project>

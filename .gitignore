@@ -1,0 +1,19 @@
+# .NET
+bin/
+obj/
+publish/
+dist/
+*.user
+*.suo
+
+# Instalador gerado
+installer/Output/
+
+# Editores
+.vs/
+.vscode/
+.idea/
+
+# Sistema
+Thumbs.db
+Desktop.ini

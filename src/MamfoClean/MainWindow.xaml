@@ -1,0 +1,418 @@
+<Window x:Class="MamfoClean.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:models="clr-namespace:MamfoClean.Models"
+        xmlns:views="clr-namespace:MamfoClean.Views"
+        Title="{DynamicResource App.Title}"
+        Width="1140"
+        Height="810"
+        MinWidth="940"
+        MinHeight="620"
+        WindowStyle="None"
+        ResizeMode="CanResize"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource Bg}"
+        FontFamily="{StaticResource Font.Inter}"
+        FontSize="13.5"
+        Foreground="{StaticResource Text}"
+        TextOptions.TextFormattingMode="Display">
+
+    <WindowChrome.WindowChrome>
+        <WindowChrome CaptionHeight="44"
+                      ResizeBorderThickness="6"
+                      GlassFrameThickness="0"
+                      CornerRadius="0"
+                      UseAeroCaptionButtons="False" />
+    </WindowChrome.WindowChrome>
+
+    <Window.Resources>
+        <!-- Linha de um item de limpeza -->
+        <DataTemplate DataType="{x:Type models:CleanTarget}">
+            <CheckBox Style="{StaticResource Check}"
+                      IsChecked="{Binding IsChecked, Mode=TwoWay}"
+                      IsEnabled="{Binding CanSelect}"
+                      Margin="0,8,0,8">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="{Binding Name}" FontSize="13.5" FontWeight="SemiBold" />
+                            <Border Style="{StaticResource Badge}"
+                                    Margin="9,0,0,0"
+                                    VerticalAlignment="Center"
+                                    Visibility="{Binding HasNotice, Converter={StaticResource BoolToVis}}">
+                                <TextBlock Text="{Binding NoticeText}" Style="{StaticResource BadgeText}" />
+                            </Border>
+                        </StackPanel>
+                        <TextBlock Text="{Binding Description}"
+                                   FontSize="11.5"
+                                   Foreground="{StaticResource Muted}"
+                                   Margin="0,3,0,0" />
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="1"
+                                Orientation="Horizontal"
+                                VerticalAlignment="Center"
+                                Margin="16,0,0,0">
+                        <TextBlock Text="{Binding ResultText}"
+                                   FontSize="11"
+                                   Foreground="{StaticResource Green}"
+                                   VerticalAlignment="Center"
+                                   Visibility="{Binding ResultText, Converter={StaticResource NullToVis}}" />
+                        <TextBlock Text="{Binding SizeText}"
+                                   MinWidth="74"
+                                   HorizontalAlignment="Right"
+                                   VerticalAlignment="Center"
+                                   FontSize="13"
+                                   FontWeight="SemiBold"
+                                   Foreground="{StaticResource TextSoft}" />
+                    </StackPanel>
+                </Grid>
+            </CheckBox>
+        </DataTemplate>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="44" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!-- ============================ BARRE DE TÍTULO ============================ -->
+        <Grid Grid.Row="0" Background="Transparent">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Orientation="Horizontal" Margin="16,0,0,0" VerticalAlignment="Center">
+                <views:LogoMark Width="22" Height="22" />
+                <TextBlock Text="{DynamicResource App.Title}"
+                           Margin="10,0,0,0"
+                           VerticalAlignment="Center"
+                           FontFamily="{StaticResource Font.Sora}"
+                           FontSize="13.5"
+                           FontWeight="SemiBold" />
+            </StackPanel>
+
+            <!-- Área de arrastar a janela -->
+            <Border Grid.Column="1" Background="Transparent" WindowChrome.IsHitTestVisibleInChrome="False" />
+
+            <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                <!-- Seletor PT / EN -->
+                <Border Margin="0,0,10,0"
+                        Padding="3"
+                        CornerRadius="999"
+                        Background="#0C1220"
+                        BorderThickness="1"
+                        BorderBrush="{StaticResource Line}"
+                        VerticalAlignment="Center"
+                        WindowChrome.IsHitTestVisibleInChrome="True">
+                    <StackPanel Orientation="Horizontal">
+                        <RadioButton x:Name="LangPt"
+                                     GroupName="lang"
+                                     Style="{StaticResource Lang}"
+                                     Content="PT"
+                                     Tag="pt"
+                                     IsChecked="{Binding IsPt, Mode=OneWay}"
+                                     Checked="OnLanguageChecked" />
+                        <RadioButton x:Name="LangEn"
+                                     GroupName="lang"
+                                     Style="{StaticResource Lang}"
+                                     Content="EN"
+                                     Tag="en"
+                                     IsChecked="{Binding IsEn, Mode=OneWay}"
+                                     Checked="OnLanguageChecked" />
+                    </StackPanel>
+                </Border>
+
+                <Button Style="{StaticResource Caption}"
+                        WindowChrome.IsHitTestVisibleInChrome="True"
+                        Click="OnMinimize">
+                    <TextBlock Text="&#xE921;" FontFamily="Segoe MDL2 Assets" FontSize="14" />
+                </Button>
+                <Button x:Name="MaxButton"
+                        Style="{StaticResource Caption}"
+                        WindowChrome.IsHitTestVisibleInChrome="True"
+                        Click="OnMaximize">
+                    <TextBlock x:Name="MaxGlyph" Text="&#xE922;" FontFamily="Segoe MDL2 Assets" FontSize="14" />
+                </Button>
+                <Button Style="{StaticResource CaptionClose}"
+                        WindowChrome.IsHitTestVisibleInChrome="True"
+                        Click="OnClose">
+                    <TextBlock Text="&#xE8BB;" FontFamily="Segoe MDL2 Assets" FontSize="14" />
+                </Button>
+            </StackPanel>
+        </Grid>
+
+        <!-- ============================ AVISO DE ATUALIZAÇÃO ============================ -->
+        <Border Grid.Row="1"
+                Margin="26,16,26,0"
+                Padding="20,15"
+                CornerRadius="16"
+                Background="#0D1730"
+                BorderThickness="1"
+                BorderBrush="#2E6BFF"
+                Visibility="{Binding HasUpdate, Converter={StaticResource BoolToVis}}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="{Binding UpdateBannerTitle}"
+                               FontFamily="{StaticResource Font.Sora}"
+                               FontSize="14.5"
+                               FontWeight="SemiBold" />
+                    <TextBlock Text="{Binding UpdateBannerBody}"
+                               Margin="0,5,0,0"
+                               FontSize="12.5"
+                               Foreground="{StaticResource Muted}" />
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="18,0,0,0">
+                    <Button Style="{StaticResource Ghost}"
+                            Content="{DynamicResource Update.Later}"
+                            Command="{Binding DismissUpdateCommand}" />
+                    <Button Style="{StaticResource Primary}"
+                            Margin="10,0,0,0"
+                            Content="{DynamicResource Update.Btn}"
+                            Command="{Binding UpdateCommand}" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- ============================ CONTEÚDO ============================ -->
+        <ScrollViewer Grid.Row="2"
+                      Margin="26,22,26,10"
+                      VerticalScrollBarVisibility="Auto"
+                      HorizontalScrollBarVisibility="Disabled"
+                      Padding="0,0,8,0">
+            <StackPanel>
+
+                <!-- Cabeçalho -->
+                <StackPanel Margin="0,4,0,22">
+                    <Border HorizontalAlignment="Left"
+                            Padding="13,7"
+                            CornerRadius="999"
+                            Background="#0D121E"
+                            BorderThickness="1"
+                            BorderBrush="{StaticResource Line}">
+                        <StackPanel Orientation="Horizontal">
+                            <Ellipse Width="7" Height="7" Fill="{StaticResource Orange}" VerticalAlignment="Center" />
+                            <TextBlock Text="{DynamicResource App.Tagline}"
+                                       Margin="9,0,0,0"
+                                       FontSize="11.5"
+                                       Foreground="{StaticResource Muted}" />
+                        </StackPanel>
+                    </Border>
+
+                    <TextBlock Text="{DynamicResource Header.Title}"
+                               Margin="0,18,0,0"
+                               FontFamily="{StaticResource Font.Sora}"
+                               FontSize="32"
+                               FontWeight="Bold"
+                               Foreground="{StaticResource Text}" />
+
+                    <TextBlock Text="{DynamicResource Header.Sub}"
+                               Margin="0,10,0,0"
+                               MaxWidth="760"
+                               FontSize="13.5"
+                               LineHeight="21"
+                               Foreground="{StaticResource Muted}" />
+                </StackPanel>
+
+                <!-- Cartão de estado -->
+                <Border Style="{StaticResource Card}" Margin="0,0,0,16">
+                    <StackPanel>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Text="{Binding StatusText}"
+                                           FontSize="15"
+                                           FontWeight="SemiBold"
+                                           Foreground="{StaticResource Text}" />
+                                <TextBlock Text="{Binding SummaryText}"
+                                           Margin="0,5,0,0"
+                                           FontSize="12"
+                                           Foreground="{StaticResource Muted}"
+                                           Visibility="{Binding SummaryText, Converter={StaticResource NullToVis}}" />
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                <Button Style="{StaticResource Link}"
+                                        Content="{DynamicResource Btn.SelectAll}"
+                                        Command="{Binding SelectAllCommand}" />
+                                <Button Style="{StaticResource Link}"
+                                        Margin="8,0,0,0"
+                                        Content="{DynamicResource Btn.SelectNone}"
+                                        Command="{Binding SelectNoneCommand}" />
+                            </StackPanel>
+                        </Grid>
+
+                        <ProgressBar Style="{StaticResource Bar}"
+                                     Margin="0,16,0,0"
+                                     Minimum="0"
+                                     Maximum="100"
+                                     Value="{Binding Progress, Mode=OneWay}"
+                                     Visibility="{Binding IsWorking, Converter={StaticResource BoolToVis}}" />
+
+                        <Grid Margin="0,16,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <Button Style="{StaticResource Ghost}"
+                                        Content="{DynamicResource Btn.Scan}"
+                                        Command="{Binding ScanCommand}"
+                                        Visibility="{Binding IsWorking, Converter={StaticResource InverseBoolToVis}}" />
+                                <Button Style="{StaticResource Primary}"
+                                        Margin="10,0,0,0"
+                                        Content="{DynamicResource Btn.Clean}"
+                                        Command="{Binding CleanCommand}"
+                                        Visibility="{Binding IsWorking, Converter={StaticResource InverseBoolToVis}}" />
+                                <Button Style="{StaticResource Ghost}"
+                                        Margin="10,0,0,0"
+                                        Content="{DynamicResource Btn.Cancel}"
+                                        Command="{Binding CancelCommand}"
+                                        Visibility="{Binding IsWorking, Converter={StaticResource BoolToVis}}" />
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="1"
+                                        Orientation="Horizontal"
+                                        VerticalAlignment="Center"
+                                        Visibility="{Binding NeedsElevation, Converter={StaticResource BoolToVis}}">
+                                <TextBlock Text="{DynamicResource Msg.AdminHint}"
+                                           FontSize="12"
+                                           Foreground="{StaticResource Orange}"
+                                           VerticalAlignment="Center"
+                                           Margin="0,0,12,0" />
+                                <Button Style="{StaticResource Ghost}"
+                                        Content="{DynamicResource Btn.Elevate}"
+                                        Command="{Binding ElevateCommand}" />
+                            </StackPanel>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <!-- ============================ BROWSERS ============================ -->
+                <Border Style="{StaticResource Card}" Margin="0,0,0,16">
+                    <StackPanel>
+                        <Grid>
+                            <StackPanel>
+                                <TextBlock Text="{DynamicResource Section.Browsers}" Style="{StaticResource SectionTitle}" />
+                                <TextBlock Text="{DynamicResource Section.Browsers.Sub}" Style="{StaticResource SectionSub}" />
+                            </StackPanel>
+                            <views:LogoMark Width="30" Height="30" HorizontalAlignment="Right" VerticalAlignment="Center" Opacity="0.5" />
+                        </Grid>
+                        <Border Height="1" Margin="0,14,0,4" Background="{StaticResource Line}" />
+                        <ItemsControl ItemsSource="{Binding BrowserTargets}" />
+                    </StackPanel>
+                </Border>
+
+                <!-- ============================ WINDOWS ============================ -->
+                <Border Style="{StaticResource Card}" Margin="0,0,0,16">
+                    <StackPanel>
+                        <TextBlock Text="{DynamicResource Section.Windows}" Style="{StaticResource SectionTitle}" />
+                        <TextBlock Text="{DynamicResource Section.Windows.Sub}" Style="{StaticResource SectionSub}" />
+                        <Border Height="1" Margin="0,14,0,4" Background="{StaticResource Line}" />
+                        <ItemsControl ItemsSource="{Binding WindowsTargets}" />
+                    </StackPanel>
+                </Border>
+
+                <!-- ============================ LIXEIRA ============================ -->
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="{DynamicResource Section.Recycle}" Style="{StaticResource SectionTitle}" />
+                        <TextBlock Text="{DynamicResource Section.Recycle.Sub}" Style="{StaticResource SectionSub}" />
+                        <Border Height="1" Margin="0,14,0,4" Background="{StaticResource Line}" />
+                        <ItemsControl ItemsSource="{Binding RecycleTargets}" />
+                    </StackPanel>
+                </Border>
+
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- ============================ RODAPÉ ============================ -->
+        <Border Grid.Row="3"
+                Padding="26,16,26,13"
+                Background="{StaticResource BgDeep}"
+                BorderThickness="0,1,0,0"
+                BorderBrush="{StaticResource Line}">
+            <StackPanel>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Marca -->
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <views:LogoMark Width="36" Height="36" />
+                        <StackPanel Margin="11,0,0,0" VerticalAlignment="Center">
+                            <TextBlock FontFamily="{StaticResource Font.Sora}" FontSize="15" FontWeight="Bold">
+                                <Run Text="mamfo" /><Run Text=".net" Foreground="{StaticResource Orange}" />
+                            </TextBlock>
+                            <TextBlock Text="{DynamicResource Footer.Tagline}"
+                                       Margin="0,2,0,0"
+                                       FontSize="11"
+                                       Foreground="{StaticResource Muted}" />
+                        </StackPanel>
+                    </StackPanel>
+
+                    <!-- Estado + ações -->
+                    <StackPanel Grid.Column="2"
+                                Orientation="Horizontal"
+                                VerticalAlignment="Center">
+                        <TextBlock Text="{Binding UpdateStatusText}"
+                                   FontSize="12"
+                                   Foreground="{StaticResource Muted}"
+                                   VerticalAlignment="Center"
+                                   Margin="0,0,14,0"
+                                   Visibility="{Binding UpdateStatusText, Converter={StaticResource NullToVis}}" />
+                        <Button Style="{StaticResource Link}"
+                                Content="{DynamicResource Btn.CheckUpdates}"
+                                Command="{Binding CheckUpdatesCommand}" />
+                        <Button Style="{StaticResource Link}"
+                                Margin="8,0,0,0"
+                                Content="{DynamicResource Btn.OpenSite}"
+                                Command="{Binding OpenSiteCommand}" />
+                    </StackPanel>
+                </Grid>
+
+                <Grid Margin="0,13,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <TextBlock Text="{Binding VersionText}"
+                               FontSize="11.5"
+                               Foreground="{StaticResource Muted}"
+                               VerticalAlignment="Center" />
+
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                        <TextBlock Text="{Binding RightsText}" FontSize="11.5" Foreground="{StaticResource Muted}" />
+                        <TextBlock Text="·" FontSize="11.5" Foreground="{StaticResource Muted}" Margin="8,0" />
+                        <TextBlock Text="{Binding MadeText}" FontSize="11.5" Foreground="{StaticResource Muted}" />
+                    </StackPanel>
+                </Grid>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>

@@ -1,0 +1,16 @@
+<Application x:Class="MamfoClean.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             ShutdownMode="OnMainWindowClose"
+             StartupUri="MainWindow.xaml">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <!-- Estilo da marca mamfo.net -->
+                <ResourceDictionary Source="Themes/Styles.xaml" />
+                <!-- Idioma (o App.xaml.cs troca este dicionário a pedido do utilizador) -->
+                <ResourceDictionary Source="i18n/Strings.pt.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

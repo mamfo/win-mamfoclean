@@ -1,0 +1,103 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:system="clr-namespace:System;assembly=mscorlib">
+
+    <!-- ================= Window / header ================= -->
+    <system:String x:Key="App.Title">mamfo Clean</system:String>
+    <system:String x:Key="App.Tagline">Temp file cleanup</system:String>
+    <system:String x:Key="Header.Title">Make your PC feel light again</system:String>
+    <system:String x:Key="Header.Sub">Scan and remove browser and Windows temp files in one place. Nothing leaves your computer.</system:String>
+
+    <!-- ================= State / buttons ================= -->
+    <system:String x:Key="Status.Ready">Ready to scan</system:String>
+    <system:String x:Key="Status.Scanning">Scanning disk usage…</system:String>
+    <system:String x:Key="Status.Cleaning">Removing temporary files…</system:String>
+    <system:String x:Key="Status.Analyzed">Scan complete — {0} to clean</system:String>
+    <system:String x:Key="Status.Cleaned">Done — {0} freed</system:String>
+    <system:String x:Key="Btn.Scan">Scan</system:String>
+    <system:String x:Key="Btn.Clean">Clean</system:String>
+    <system:String x:Key="Btn.SelectAll">Select all</system:String>
+    <system:String x:Key="Btn.SelectNone">Clear selection</system:String>
+    <system:String x:Key="Btn.Cancel">Cancel</system:String>
+    <system:String x:Key="Btn.Elevate">Restart as administrator</system:String>
+    <system:String x:Key="Btn.CheckUpdates">Check for updates</system:String>
+    <system:String x:Key="Btn.OpenSite">mamfo.net</system:String>
+
+    <!-- ================= Sections ================= -->
+    <system:String x:Key="Section.Browsers">Browsers</system:String>
+    <system:String x:Key="Section.Browsers.Sub">Chrome, Edge, Firefox, Brave, Opera and Vivaldi</system:String>
+    <system:String x:Key="Section.Windows">Windows</system:String>
+    <system:String x:Key="Section.Windows.Sub">Temp files, updates and system caches</system:String>
+    <system:String x:Key="Section.Recycle">Recycle Bin</system:String>
+    <system:String x:Key="Section.Recycle.Sub">Files waiting to be permanently deleted</system:String>
+
+    <!-- ================= Cleanup items ================= -->
+    <system:String x:Key="T.Chrome">Google Chrome</system:String>
+    <system:String x:Key="T.Chrome.Desc">Cache, code and temporary files</system:String>
+    <system:String x:Key="T.Edge">Microsoft Edge</system:String>
+    <system:String x:Key="T.Edge.Desc">Cache, code and temporary files</system:String>
+    <system:String x:Key="T.Firefox">Mozilla Firefox</system:String>
+    <system:String x:Key="T.Firefox.Desc">Cache, thumbnails and offline sessions</system:String>
+    <system:String x:Key="T.Brave">Brave</system:String>
+    <system:String x:Key="T.Brave.Desc">Cache, code and temporary files</system:String>
+    <system:String x:Key="T.Opera">Opera</system:String>
+    <system:String x:Key="T.Opera.Desc">Cache, code and temporary files</system:String>
+    <system:String x:Key="T.Vivaldi">Vivaldi</system:String>
+    <system:String x:Key="T.Vivaldi.Desc">Cache, code and temporary files</system:String>
+    <system:String x:Key="T.Cookies">Browser cookies and history</system:String>
+    <system:String x:Key="T.Cookies.Desc">Signs you out of sites; bookmarks are kept</system:String>
+
+    <system:String x:Key="T.UserTemp">User temp files</system:String>
+    <system:String x:Key="T.UserTemp.Desc">%TEMP% folder and installer leftovers</system:String>
+    <system:String x:Key="T.WinTemp">Windows temp files</system:String>
+    <system:String x:Key="T.WinTemp.Desc">C:\Windows\Temp folder</system:String>
+    <system:String x:Key="T.Prefetch">Prefetch</system:String>
+    <system:String x:Key="T.Prefetch.Desc">Boot history — apps may start a bit slower</system:String>
+    <system:String x:Key="T.WinUpdate">Windows Update cache</system:String>
+    <system:String x:Key="T.WinUpdate.Desc">Already installed packages taking up space</system:String>
+    <system:String x:Key="T.Thumbs">Thumbnails and icons</system:String>
+    <system:String x:Key="T.Thumbs.Desc">File Explorer preview cache</system:String>
+    <system:String x:Key="T.InetCache">Internet cache</system:String>
+    <system:String x:Key="T.InetCache.Desc">Downloaded temporary files</system:String>
+    <system:String x:Key="T.WinLogs">Windows logs</system:String>
+    <system:String x:Key="T.WinLogs.Desc">System diagnostic records</system:String>
+
+    <system:String x:Key="T.Recycle">Recycle Bin</system:String>
+    <system:String x:Key="T.Recycle.Desc">Empty the user recycle bin</system:String>
+
+    <system:String x:Key="Tag.RequiresAdmin">admin</system:String>
+    <system:String x:Key="Tag.NotInstalled">not installed</system:String>
+    <system:String x:Key="Tag.Running">open</system:String>
+
+    <!-- ================= Results ================= -->
+    <system:String x:Key="Result.Freed">{0} freed</system:String>
+    <system:String x:Key="Result.Files">{0} files removed</system:String>
+    <system:String x:Key="Result.InUse">{0} in use (skipped)</system:String>
+    <system:String x:Key="Result.Skipped">{0} skipped — no privileges</system:String>
+    <system:String x:Key="Result.Errors">{0} failed</system:String>
+    <system:String x:Key="Msg.NothingSelected">Select at least one item to scan or clean.</system:String>
+    <system:String x:Key="Msg.NothingToClean">Nothing to clean in the selected items.</system:String>
+    <system:String x:Key="Msg.ConfirmTitle">Confirm cleanup</system:String>
+    <system:String x:Key="Msg.Confirm">About {0} of temporary files will be removed. Do you want to continue?</system:String>
+    <system:String x:Key="Msg.BrowserRunning">{0} is open. Close it to clean.</system:String>
+    <system:String x:Key="Msg.Elevated">Closed and reopened with administrator privileges.</system:String>
+    <system:String x:Key="Msg.ElevateFail">Could not restart as administrator.</system:String>
+    <system:String x:Key="Msg.AdminHint">Some items require administrator privileges.</system:String>
+
+    <!-- ================= Updates ================= -->
+    <system:String x:Key="Update.New">New version available: {0}</system:String>
+    <system:String x:Key="Update.Body">Version {0} is ready to install. The app restarts itself when done.</system:String>
+    <system:String x:Key="Update.Btn">Update now</system:String>
+    <system:String x:Key="Update.Later">Later</system:String>
+    <system:String x:Key="Update.Checking">Checking…</system:String>
+    <system:String x:Key="Update.None">You are on the latest version ({0}).</system:String>
+    <system:String x:Key="Update.Fail">Could not check for updates.</system:String>
+    <system:String x:Key="Update.Downloading">Downloading update… {0}</system:String>
+
+    <!-- ================= Footer ================= -->
+    <system:String x:Key="Footer.Tagline">Software company · Portugal</system:String>
+    <system:String x:Key="Footer.Version">Version {0}</system:String>
+    <system:String x:Key="Footer.Rights">© {0} mamfo.net Software. All rights reserved.</system:String>
+    <system:String x:Key="Footer.Made">Built with our own technology.</system:String>
+
+</ResourceDictionary>

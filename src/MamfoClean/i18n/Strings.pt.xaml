@@ -1,0 +1,103 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:system="clr-namespace:System;assembly=mscorlib">
+
+    <!-- ================= Janela / cabeçalho ================= -->
+    <system:String x:Key="App.Title">mamfo Clean</system:String>
+    <system:String x:Key="App.Tagline">Limpeza de temporários</system:String>
+    <system:String x:Key="Header.Title">Deixe o seu PC leve outra vez</system:String>
+    <system:String x:Key="Header.Sub">Analise e remova os temporários dos browsers e do Windows num só lugar. Nada sai do seu computador.</system:String>
+
+    <!-- ================= Estado / botões ================= -->
+    <system:String x:Key="Status.Ready">Pronto para analisar</system:String>
+    <system:String x:Key="Status.Scanning">A analisar o espaço ocupado…</system:String>
+    <system:String x:Key="Status.Cleaning">A remover ficheiros temporários…</system:String>
+    <system:String x:Key="Status.Analyzed">Análise concluída — {0} por limpar</system:String>
+    <system:String x:Key="Status.Cleaned">Concluído — {0} libertados</system:String>
+    <system:String x:Key="Btn.Scan">Analisar</system:String>
+    <system:String x:Key="Btn.Clean">Limpar</system:String>
+    <system:String x:Key="Btn.SelectAll">Selecionar tudo</system:String>
+    <system:String x:Key="Btn.SelectNone">Limpar seleção</system:String>
+    <system:String x:Key="Btn.Cancel">Cancelar</system:String>
+    <system:String x:Key="Btn.Elevate">Reiniciar como administrador</system:String>
+    <system:String x:Key="Btn.CheckUpdates">Verificar atualizações</system:String>
+    <system:String x:Key="Btn.OpenSite">mamfo.net</system:String>
+
+    <!-- ================= Secções ================= -->
+    <system:String x:Key="Section.Browsers">Browsers</system:String>
+    <system:String x:Key="Section.Browsers.Sub">Chrome, Edge, Firefox, Brave, Opera e Vivaldi</system:String>
+    <system:String x:Key="Section.Windows">Windows</system:String>
+    <system:String x:Key="Section.Windows.Sub">Temporários, atualizações e caches do sistema</system:String>
+    <system:String x:Key="Section.Recycle">Lixeira</system:String>
+    <system:String x:Key="Section.Recycle.Sub">Ficheiros que aguardam eliminação definitiva</system:String>
+
+    <!-- ================= Itens de limpeza ================= -->
+    <system:String x:Key="T.Chrome">Google Chrome</system:String>
+    <system:String x:Key="T.Chrome.Desc">Cache, código e ficheiros temporários</system:String>
+    <system:String x:Key="T.Edge">Microsoft Edge</system:String>
+    <system:String x:Key="T.Edge.Desc">Cache, código e ficheiros temporários</system:String>
+    <system:String x:Key="T.Firefox">Mozilla Firefox</system:String>
+    <system:String x:Key="T.Firefox.Desc">Cache, miniaturas e sessões offline</system:String>
+    <system:String x:Key="T.Brave">Brave</system:String>
+    <system:String x:Key="T.Brave.Desc">Cache, código e ficheiros temporários</system:String>
+    <system:String x:Key="T.Opera">Opera</system:String>
+    <system:String x:Key="T.Opera.Desc">Cache, código e ficheiros temporários</system:String>
+    <system:String x:Key="T.Vivaldi">Vivaldi</system:String>
+    <system:String x:Key="T.Vivaldi.Desc">Cache, código e ficheiros temporários</system:String>
+    <system:String x:Key="T.Cookies">Cookies e histórico dos browsers</system:String>
+    <system:String x:Key="T.Cookies.Desc">Fecha as sessões abertas; os favoritos são preservados</system:String>
+
+    <system:String x:Key="T.UserTemp">Temporários do utilizador</system:String>
+    <system:String x:Key="T.UserTemp.Desc">Pasta %TEMP% e ficheiros de instalação</system:String>
+    <system:String x:Key="T.WinTemp">Temporários do Windows</system:String>
+    <system:String x:Key="T.WinTemp.Desc">Pasta C:\Windows\Temp</system:String>
+    <system:String x:Key="T.Prefetch">Prefetch</system:String>
+    <system:String x:Key="T.Prefetch.Desc">Histórico de arranque — pode tornar a abertura de apps mais lenta</system:String>
+    <system:String x:Key="T.WinUpdate">Cache do Windows Update</system:String>
+    <system:String x:Key="T.WinUpdate.Desc">Pacotes já instalados que ocupam espaço</system:String>
+    <system:String x:Key="T.Thumbs">Miniaturas e ícones</system:String>
+    <system:String x:Key="T.Thumbs.Desc">Cache de pré-visualizações do Explorador</system:String>
+    <system:String x:Key="T.InetCache">Cache da Internet</system:String>
+    <system:String x:Key="T.InetCache.Desc">Ficheiros temporários descarregados</system:String>
+    <system:String x:Key="T.WinLogs">Logs do Windows</system:String>
+    <system:String x:Key="T.WinLogs.Desc">Registos de diagnóstico do sistema</system:String>
+
+    <system:String x:Key="T.Recycle">Lixeira</system:String>
+    <system:String x:Key="T.Recycle.Desc">Esvaziar a lixeira do utilizador</system:String>
+
+    <system:String x:Key="Tag.RequiresAdmin">requer admin</system:String>
+    <system:String x:Key="Tag.NotInstalled">não instalado</system:String>
+    <system:String x:Key="Tag.Running">aberto</system:String>
+
+    <!-- ================= Resultados ================= -->
+    <system:String x:Key="Result.Freed">Libertados {0}</system:String>
+    <system:String x:Key="Result.Files">{0} ficheiros removidos</system:String>
+    <system:String x:Key="Result.InUse">{0} em uso (ignorados)</system:String>
+    <system:String x:Key="Result.Skipped">{0} ignorados por falta de privilégios</system:String>
+    <system:String x:Key="Result.Errors">{0} com erro</system:String>
+    <system:String x:Key="Msg.NothingSelected">Selecione pelo menos um item para analisar ou limpar.</system:String>
+    <system:String x:Key="Msg.NothingToClean">Não há nada para limpar nos itens selecionados.</system:String>
+    <system:String x:Key="Msg.ConfirmTitle">Confirmar limpeza</system:String>
+    <system:String x:Key="Msg.Confirm">Vai remover {0} de ficheiros temporários. Deseja continuar?</system:String>
+    <system:String x:Key="Msg.BrowserRunning">O {0} está aberto. Feche-o para poder limpar.</system:String>
+    <system:String x:Key="Msg.Elevated">Fechada e reaberta com privilégios de administrador.</system:String>
+    <system:String x:Key="Msg.ElevateFail">Não foi possível reiniciar como administrador.</system:String>
+    <system:String x:Key="Msg.AdminHint">Alguns itens exigem privilégios de administrador.</system:String>
+
+    <!-- ================= Atualizações ================= -->
+    <system:String x:Key="Update.New">Nova versão disponível: {0}</system:String>
+    <system:String x:Key="Update.Body">A versão {0} está pronta para instalar. O seu PC reinicia a aplicação no fim.</system:String>
+    <system:String x:Key="Update.Btn">Atualizar agora</system:String>
+    <system:String x:Key="Update.Later">Mais tarde</system:String>
+    <system:String x:Key="Update.Checking">A verificar…</system:String>
+    <system:String x:Key="Update.None">Está na versão mais recente ({0}).</system:String>
+    <system:String x:Key="Update.Fail">Não foi possível verificar as atualizações.</system:String>
+    <system:String x:Key="Update.Downloading">A descarregar a atualização… {0}</system:String>
+
+    <!-- ================= Rodapé ================= -->
+    <system:String x:Key="Footer.Tagline">Software de gestão · Portugal</system:String>
+    <system:String x:Key="Footer.Version">Versão {0}</system:String>
+    <system:String x:Key="Footer.Rights">© {0} mamfo.net Software. Todos os direitos reservados.</system:String>
+    <system:String x:Key="Footer.Made">Feito com tecnologia própria.</system:String>
+
+</ResourceDictionary>

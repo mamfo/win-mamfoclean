@@ -1,0 +1,33 @@
+<UserControl x:Class="MamfoClean.Views.LogoMark"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Width="36"
+             Height="36"
+             IsHitTestVisible="False">
+    <!-- Logotipo mamfo.net (assets/img/logo-mark.svg) desenhado em vetor -->
+    <UserControl.Resources>
+        <LinearGradientBrush x:Key="MamfoGrad" StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#2E6BFF" Offset="0" />
+            <GradientStop Color="#0B3FC0" Offset="0.5" />
+            <GradientStop Color="#FF6A00" Offset="1" />
+        </LinearGradientBrush>
+        <LinearGradientBrush x:Key="MamfoGloss" StartPoint="0,0" EndPoint="0,1">
+            <GradientStop Color="#59FFFFFF" Offset="0" />
+            <GradientStop Color="#00FFFFFF" Offset="0.55" />
+        </LinearGradientBrush>
+    </UserControl.Resources>
+
+    <Viewbox>
+        <Canvas Width="64" Height="64">
+            <Rectangle Canvas.Left="2" Canvas.Top="2" Width="60" Height="60" RadiusX="17" RadiusY="17" Fill="{StaticResource MamfoGrad}" />
+            <Rectangle Canvas.Left="2" Canvas.Top="2" Width="60" Height="60" RadiusX="17" RadiusY="17" Fill="{StaticResource MamfoGloss}" />
+            <Path Data="M18 45 V22 L32 37 L46 22 V45"
+                  Fill="Transparent"
+                  Stroke="White"
+                  StrokeThickness="7"
+                  StrokeStartLineCap="Round"
+                  StrokeEndLineCap="Round"
+                  StrokeLineJoin="Round" />
+        </Canvas>
+    </Viewbox>
+</UserControl>
