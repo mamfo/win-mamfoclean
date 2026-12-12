@@ -35,6 +35,12 @@ public sealed class MainViewModel : INotifyPropertyChanged
 
         RestoreSelection();
 
+        // Mostra já a etiqueta "aberto" nos browsers que estão em execução.
+        foreach (var t in All.Where(t => t.ProcessNames.Count > 0))
+        {
+            t.IsRunning = t.ProcessNames.Any(Sys.IsProcessRunning);
+        }
+
         ScanCommand = new RelayCommand(async () => await ScanAsync(), () => !IsBusy);
         CleanCommand = new RelayCommand(async () => await CleanAsync(), () => !IsBusy && All.Any(t => t.IsChecked));
         CancelCommand = new RelayCommand(() => _cts?.Cancel(), () => IsWorking);
