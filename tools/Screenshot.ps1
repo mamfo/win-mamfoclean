@@ -1,7 +1,8 @@
 param(
     [Parameter(Mandatory = $true)][string]$ProcessName,
     [Parameter(Mandatory = $true)][string]$OutFile,
-    [int]$WaitSeconds = 4
+    [int]$WaitSeconds = 4,
+    [int]$ProcessId = 0
 )
 
 $ErrorActionPreference = "Stop"
@@ -23,7 +24,11 @@ public class Win32b {
 }
 "@
 
-$proc = Get-Process -Name $ProcessName -ErrorAction Stop | Where-Object { $_.MainWindowHandle -ne 0 } | Select-Object -First 1
+$proc = if ($ProcessId -gt 0) {
+    Get-Process -Id $ProcessId -ErrorAction Stop
+} else {
+    Get-Process -Name $ProcessName -ErrorAction Stop | Where-Object { $_.MainWindowHandle -ne 0 } | Select-Object -First 1
+}
 if (-not $proc) { throw "Janela nao encontrada para $ProcessName" }
 
 $hwnd = $proc.MainWindowHandle

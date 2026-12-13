@@ -1,11 +1,19 @@
 param(
     [Parameter(Mandatory = $true)][string]$ButtonName,
-    [int]$WaitSeconds = 6
+    [int]$WaitSeconds = 6,
+    [int]$ProcessId = 0
 )
 
 $ErrorActionPreference = "Stop"
 Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes
 Add-Type -AssemblyName System.Windows.Forms
+
+$proc = if ($ProcessId -gt 0) {
+    Get-Process -Id $ProcessId -ErrorAction Stop
+} else {
+    Get-Process -Name MamfoClean | Select-Object -First 1
+}
+if (-not $proc) { throw "processo MamfoClean nao encontrado" }
 
 Add-Type @"
 using System;
@@ -18,7 +26,6 @@ public class Mouse {
 }
 "@
 
-$proc = Get-Process -Name MamfoClean | Select-Object -First 1
 if (-not $proc -or $proc.MainWindowHandle -eq [IntPtr]::Zero) { throw "janela principal nao encontrada" }
 
 # Usa diretamente o handle da janela principal (mais fiel do que procurar por PID)
